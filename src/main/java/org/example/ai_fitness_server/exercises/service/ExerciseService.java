@@ -50,7 +50,7 @@ public class ExerciseService {
                                                          List<Long> equipmentIds,
                                                          Character startsWith) {
 
-        Specification<Exercise> spec = Specification.unrestricted();
+        Specification<Exercise> spec = Specification.where(null);
 
         if (keyword != null && !keyword.isBlank()) {
             spec = spec.and((root, query, cb) ->

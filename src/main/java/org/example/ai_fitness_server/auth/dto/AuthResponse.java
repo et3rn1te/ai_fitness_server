@@ -4,9 +4,12 @@ import lombok.*;
 
 @Data
 @Builder
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class AuthResponse {
-    private String token;
-    private String refreshToken;
+    private String accessToken;
+    // private String refreshToken;
+    private Long userId;
+    private String name;
+    private String email;
 }

@@ -41,7 +41,7 @@ public class WorkoutService {
                                                        DurationRange durationRange,
                                                        Boolean isCustom) {
 
-        Specification<Workout> spec = Specification.unrestricted();
+        Specification<Workout> spec = Specification.where(null);
 
         if (keyword != null && !keyword.isBlank()) {
             spec = spec.and((root, query, cb) ->

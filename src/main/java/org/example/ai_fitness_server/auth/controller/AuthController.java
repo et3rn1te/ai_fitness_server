@@ -2,16 +2,15 @@ package org.example.ai_fitness_server.auth.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.example.ai_fitness_server.auth.dto.*;
+import org.example.ai_fitness_server.auth.dto.AuthResponse;
+import org.example.ai_fitness_server.auth.dto.LoginRequest;
+import org.example.ai_fitness_server.auth.dto.RegisterRequest;
+import org.example.ai_fitness_server.auth.service.AuthService;
 import org.example.ai_fitness_server.core.api.ApiResponse;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.bind.annotation.*;
 
-import java.net.URI;
 import java.time.LocalDateTime;
 
 @RestController
@@ -21,41 +20,48 @@ public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping("/login")
-    public ResponseEntity<ApiResponse<AuthResponse>> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
-        AuthResponse result = authService.authenticate(loginRequest);
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<AuthResponse>> register(
+            @Valid @RequestBody RegisterRequest request
+    ) {
+        AuthResponse authResponse = authService.register(request);
+
         ApiResponse<AuthResponse> response = ApiResponse.<AuthResponse>builder()
                 .success(true)
-                .data(result)
+                .message("User registered successfully")
+                .data(authResponse)
                 .timestamp(LocalDateTime.now())
                 .build();
+
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<ApiResponse<String>> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
-        authService.register(registerRequest);
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
+            @Valid @RequestBody LoginRequest request
+    ) {
+        AuthResponse authResponse = authService.login(request);
 
-        URI location = ServletUriComponentsBuilder
-                .fromCurrentContextPath().path("/user/me")
-                .build().toUri();
-
-        ApiResponse<String> response = ApiResponse.<String>builder()
+        ApiResponse<AuthResponse> response = ApiResponse.<AuthResponse>builder()
                 .success(true)
-                .data("User registered successfully")
+                .message("User logged in successfully")
+                .data(authResponse)
                 .timestamp(LocalDateTime.now())
                 .build();
 
-        return ResponseEntity.created(location).body(response);
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<String>> logoutUser(@Valid @RequestBody LogoutRequest logoutRequest) {
-        authService.logout(logoutRequest);
+    public ResponseEntity<ApiResponse<String>> logout(
+            @RequestHeader(HttpHeaders.AUTHORIZATION) String authHeader
+    ) {
+        authService.logout(authHeader);
 
         ApiResponse<String> response = ApiResponse.<String>builder()
                 .success(true)
-                .data("User logged out successfully")
+                .message("User logged out successfully")
+                .data(null)
                 .timestamp(LocalDateTime.now())
                 .build();
 

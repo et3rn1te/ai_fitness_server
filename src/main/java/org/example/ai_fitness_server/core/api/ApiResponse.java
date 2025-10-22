@@ -1,15 +1,33 @@
 package org.example.ai_fitness_server.core.api;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Getter;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-@Getter
+@Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiResponse<T> {
-    private final boolean success;
-    private final T data;
-    private final ApiError error;
-    private final LocalDateTime timestamp;
+
+    private boolean success;
+    private String message;
+    private T data;
+    private ErrorResponse error;
+    private LocalDateTime timestamp;
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ErrorResponse {
+        private String code;
+        private String message;
+        private Object details;
+    }
 }
