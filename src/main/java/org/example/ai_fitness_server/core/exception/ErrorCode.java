@@ -11,6 +11,10 @@ public enum ErrorCode {
     // 🔑 Authentication & Authorization
     AUTH_INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "AUTH_001", "Invalid or expired authentication token."),
     AUTH_FORBIDDEN(HttpStatus.FORBIDDEN, "AUTH_002", "You do not have permission to access this resource."),
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "AUTH_003", "User not found."),
+    EMAIL_ALREADY_EXISTS(HttpStatus.CONFLICT, "AUTH_004", "This email address is already in use."),
+    INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "AUTH_005", "Invalid email or password."),
+    OAUTH2_AUTHENTICATION_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "AUTH_006", "OAuth2 authentication failed."),
 
     // 🔑 Workout
     WORKOUT_NOT_FOUND(HttpStatus.NOT_FOUND, "WORKOUT_001", "Workout not found."),

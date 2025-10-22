@@ -7,7 +7,9 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface WorkoutExerciseMapper {
 
+    @Mapping(source = "exercise.id", target = "exerciseId")
     @Mapping(source = "exercise.name", target = "exerciseTitle")
+    @Mapping(source = "exercise.instructions", target = "instructions")
     @Mapping(source = "exercise.animationUrl", target = "exerciseAnimationUrl")
     WorkoutExerciseResponse toWorkoutExerciseDto(WorkoutExercise workoutExercise);
 }

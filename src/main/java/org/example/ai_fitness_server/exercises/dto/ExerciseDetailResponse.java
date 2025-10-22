@@ -9,6 +9,7 @@ import org.example.ai_fitness_server.exercises.model.ExerciseUnit;
 public class ExerciseDetailResponse {
     private Long id;
     private String title;
+    private String animationUrl;
     private String instructions;
     private String bodyPart;
     private ExerciseUnit unit;
