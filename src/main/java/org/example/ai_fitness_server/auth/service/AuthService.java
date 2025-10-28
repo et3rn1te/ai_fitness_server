@@ -1,19 +1,13 @@
 package org.example.ai_fitness_server.auth.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.ai_fitness_server.auth.dto.AuthResponse;
-import org.example.ai_fitness_server.auth.dto.LoginRequest;
-import org.example.ai_fitness_server.auth.dto.RegisterRequest;
+import org.example.ai_fitness_server.auth.dto.*;
 import org.example.ai_fitness_server.auth.model.InvalidToken;
 import org.example.ai_fitness_server.auth.repository.InvalidTokenRepository;
-import org.example.ai_fitness_server.core.exception.AppException;
-import org.example.ai_fitness_server.core.exception.ErrorCode;
-import org.example.ai_fitness_server.user.model.Role;
-import org.example.ai_fitness_server.user.model.User;
+import org.example.ai_fitness_server.core.exception.*;
+import org.example.ai_fitness_server.user.model.*;
 import org.example.ai_fitness_server.user.repository.UserRepository;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,7 +38,8 @@ public class AuthService {
                 .name(request.getName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.USER) // Default role
+                .role(Role.USER)
+                .profileCompleted(false) // NEW - default false for new users
                 .createdAt(LocalDateTime.now())
                 .build();
 
@@ -54,12 +49,13 @@ public class AuthService {
         // 4. Generate JWT token
         String jwtToken = jwtService.generateToken(savedUser);
 
-        // 5. Return AuthResponse
+        // 5. Return AuthResponse (including profileCompleted flag)
         return AuthResponse.builder()
                 .accessToken(jwtToken)
                 .userId(savedUser.getId())
                 .name(savedUser.getName())
                 .email(savedUser.getEmail())
+                .profileCompleted(savedUser.getProfileCompleted()) // NEW
                 .build();
     }
 
@@ -80,7 +76,7 @@ public class AuthService {
 
         // 3. If authentication is successful, find the user
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND)); // Should not happen if auth passed
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 
         // 4. Update last login time
         user.setLastLogin(LocalDateTime.now());
@@ -89,19 +85,19 @@ public class AuthService {
         // 5. Generate JWT token
         String jwtToken = jwtService.generateToken(user);
 
-        // 6. Return AuthResponse
+        // 6. Return AuthResponse (including profileCompleted flag)
         return AuthResponse.builder()
                 .accessToken(jwtToken)
                 .userId(user.getId())
                 .name(user.getName())
                 .email(user.getEmail())
+                .profileCompleted(user.getProfileCompleted()) // NEW
                 .build();
     }
 
     @Transactional
     public void logout(String authHeader) {
         if (!StringUtils.hasText(authHeader) || !authHeader.startsWith("Bearer ")) {
-            // No token provided, nothing to do
             return;
         }
 
@@ -109,7 +105,6 @@ public class AuthService {
 
         // 1. Check if token is already invalidated
         if (invalidTokenRepository.existsByToken(token)) {
-            // Token is already in the deny-list
             return;
         }
 
@@ -118,8 +113,6 @@ public class AuthService {
         try {
             expirationDate = jwtService.extractExpiration(token);
         } catch (Exception e) {
-            // Token is invalid, expired, or unparseable.
-            // We don't need to invalidate it if it's already invalid.
             return;
         }
 

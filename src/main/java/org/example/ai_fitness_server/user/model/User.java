@@ -1,12 +1,15 @@
 package org.example.ai_fitness_server.user.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -40,6 +43,45 @@ public class User implements UserDetails {
     private LocalDateTime createdAt = LocalDateTime.now();
 
     private LocalDateTime lastLogin;
+
+    @Column(precision = 5, scale = 2)
+    private BigDecimal height; // cm
+
+    @Column(precision = 5, scale = 2)
+    private BigDecimal currentWeight; // kg
+
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean profileCompleted = false;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    @Builder.Default
+    private List<WeightEntry> weightEntries = new ArrayList<>();
+
+    // Helper method
+    public boolean needsOnboarding() {
+        return !profileCompleted || height == null;
+    }
+
+    /**
+     * Add weight entry (helper for bidirectional relationship)
+     */
+    public void addWeightEntry(WeightEntry entry) {
+        weightEntries.add(entry);
+        entry.setUser(this);
+    }
+
+    /**
+     * Remove weight entry (helper for bidirectional relationship)
+     */
+    public void removeWeightEntry(WeightEntry entry) {
+        weightEntries.remove(entry);
+        entry.setUser(null);
+    }
 
     // --- UserDetails Implementation ---
 
