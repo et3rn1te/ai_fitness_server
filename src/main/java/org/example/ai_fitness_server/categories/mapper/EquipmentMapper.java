@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface EquipmentMapper {
-     CategoryDto toDto(Equipment equipment);
+    CategoryDto toDto(Equipment equipment);
 }

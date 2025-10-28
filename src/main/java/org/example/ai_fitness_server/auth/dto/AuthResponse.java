@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 public class AuthResponse {
     private String accessToken;
-    // private String refreshToken;
+    private String refreshToken;
     private Long userId;
     private String name;
     private String email;

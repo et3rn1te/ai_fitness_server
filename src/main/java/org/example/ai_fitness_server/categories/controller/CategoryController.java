@@ -20,21 +20,8 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping("/body-parts")
-    public ResponseEntity<ApiResponse<List<BodyPartDto>>> getAllBodyPartsWithImage() {
-        List<BodyPartDto> results = categoryService.findAllBodyParts();
-
-        ApiResponse<List<BodyPartDto>> response = ApiResponse.<List<BodyPartDto>>builder()
-                .success(true)
-                .data(results)
-                .timestamp(LocalDateTime.now())
-                .build();
-
-        return ResponseEntity.ok(response);
-    }
-
-    @GetMapping("/body-parts/simple")
-    public ResponseEntity<ApiResponse<List<CategoryDto>>> getAllBodyPartsSimple() {
-        List<CategoryDto> results = categoryService.findAllBodyPartsAsCategories();
+    public ResponseEntity<ApiResponse<List<CategoryDto>>> getAllBodyParts() {
+        List<CategoryDto> results = categoryService.findAllBodyParts();
 
         ApiResponse<List<CategoryDto>> response = ApiResponse.<List<CategoryDto>>builder()
                 .success(true)

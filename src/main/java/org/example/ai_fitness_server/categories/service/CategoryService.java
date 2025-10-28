@@ -24,7 +24,7 @@ public class CategoryService {
     private final ExerciseTypeMapper exerciseTypeMapper;
     private final EquipmentMapper equipmentMapper;
 
-    public List<BodyPartDto> findAllBodyParts() {
+    public List<CategoryDto> findAllBodyParts() {
         return bodyPartRepository.findAll().stream()
                 .map(bodyPartMapper::toDto)
                 .collect(Collectors.toList());
@@ -45,12 +45,6 @@ public class CategoryService {
     public List<CategoryDto> findAllEquipments() {
         return equipmentRepository.findAll().stream()
                 .map(equipmentMapper::toDto)
-                .collect(Collectors.toList());
-    }
-
-    public List<CategoryDto> findAllBodyPartsAsCategories() {
-        return bodyPartRepository.findAll().stream()
-                .map(bodyPartMapper::toCategoryDto)
                 .collect(Collectors.toList());
     }
 }

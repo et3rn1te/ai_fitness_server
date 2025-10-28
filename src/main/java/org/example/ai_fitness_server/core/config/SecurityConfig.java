@@ -23,7 +23,8 @@ public class SecurityConfig {
     // Define public endpoints that don't require authentication
     private static final String[] PUBLIC_ENDPOINTS = {
             "/auth/**", // All endpoints under /auth
-            "/workouts/**", // All endpoints under /auth
+            "/workouts/**",
+            "/categories/**", 
             "/v3/api-docs/**", // OpenAPI/Swagger
             "/swagger-ui/**",
             "/swagger-resources/**"
