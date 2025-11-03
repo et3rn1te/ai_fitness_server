@@ -9,7 +9,12 @@ public interface WorkoutExerciseMapper {
 
     @Mapping(source = "exercise.id", target = "exerciseId")
     @Mapping(source = "exercise.name", target = "exerciseTitle")
-    @Mapping(source = "exercise.instructions", target = "instructions")
     @Mapping(source = "exercise.animationUrl", target = "exerciseAnimationUrl")
+    @Mapping(source = "order", target = "order")
+    @Mapping(source = "unit", target = "unit")
+    @Mapping(source = "value", target = "value")
+
+    @Mapping(target = "instructions",
+            expression = "java(workoutExercise.getInstructions() != null ? workoutExercise.getInstructions() : workoutExercise.getExercise().getInstructions())")
     WorkoutExerciseResponse toWorkoutExerciseDto(WorkoutExercise workoutExercise);
 }

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.example.ai_fitness_server.categories.model.BodyPart;
 import org.example.ai_fitness_server.categories.model.WorkoutType;
+import org.example.ai_fitness_server.user.model.User;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -53,4 +54,13 @@ public class Workout {
 
     @Builder.Default
     private List<WorkoutExercise> workoutExercises = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id")
+    private User createdBy;
+
+    // Helper method
+    public boolean isOwnedBy(String email) {
+        return createdBy != null && createdBy.getEmail().equals(email);
+    }
 }

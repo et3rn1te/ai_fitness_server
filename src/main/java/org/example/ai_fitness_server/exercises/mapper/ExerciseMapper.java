@@ -10,8 +10,11 @@ public interface ExerciseMapper {
 
     @Mapping(source = "name", target = "title")
     @Mapping(source = "bodyPart.name", target = "bodyPart")
+    @Mapping(source = "type.name", target = "type")
+    @Mapping(source = "equipment.name", target = "equipment")
     ExerciseDetailResponse toExerciseDetailResponse(Exercise exercise);
 
     @Mapping(source = "name", target = "title")
+    @Mapping(source = "bodyPart.name", target = "bodyPart")
     ExerciseSummaryResponse toExerciseSummaryResponse(Exercise exercise);
 }

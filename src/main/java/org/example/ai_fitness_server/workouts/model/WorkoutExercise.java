@@ -27,14 +27,14 @@ public class WorkoutExercise {
     private Exercise exercise;
 
     @Column(name = "exercise_order")
-    private int order;
+    private Integer order;
 
     @Enumerated(EnumType.STRING)
     private ExerciseUnit unit; // e.g., REPS or SECONDS
 
     private Integer value; // The count for reps or seconds
 
-    private Integer reps;
-
+    @Column(columnDefinition = "TEXT")
+    private String instructions;
 }
 

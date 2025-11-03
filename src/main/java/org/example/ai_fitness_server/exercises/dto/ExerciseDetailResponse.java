@@ -2,6 +2,8 @@ package org.example.ai_fitness_server.exercises.dto;
 
 import lombok.Builder;
 import lombok.Data;
+import org.example.ai_fitness_server.categories.model.ExerciseType;
+import org.example.ai_fitness_server.exercises.model.ExerciseDifficulty;
 import org.example.ai_fitness_server.exercises.model.ExerciseUnit;
 
 @Data
@@ -12,7 +14,10 @@ public class ExerciseDetailResponse {
     private String animationUrl;
     private String instructions;
     private String bodyPart;
-    private ExerciseUnit unit;
+    private String equipment;
+    private String type;
     private Integer defaultValue;
+    private ExerciseUnit unit;
+    private ExerciseDifficulty difficulty;
 }
 

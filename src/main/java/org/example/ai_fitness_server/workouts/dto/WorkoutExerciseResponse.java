@@ -8,9 +8,8 @@ import org.example.ai_fitness_server.exercises.model.ExerciseUnit;
 @Builder
 public class WorkoutExerciseResponse {
     private Long exerciseId;
-    private int order;
+    private Integer order;
     private String instructions;
-    private Integer sets;
     private ExerciseUnit unit;
     private Integer value;
     private String exerciseTitle;
